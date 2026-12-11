@@ -1,13 +1,15 @@
 ---
 name: salesforce-data-migration
-description: Profile Salesforce object data with aggregate queries or build a semantic source-to-target schema mapping across Salesforce orgs using Salesforce MCP. Use for migration assessments that need an Excel workbook, including Contact data quality profiling and Account field mapping.
+description: Use Salesforce MCP for read-only migration assessment. Profile object data or map source-to-target fields in Excel, or turn a Salesforce object list or screenshots into a Word migration wave plan based on parent-child dependencies.
 ---
 
 # Salesforce Data Migration
 
-Use [workflows.md](references/workflows.md) for the ready-to-paste prompts, query guidance, and workbook layouts. Read the section for the requested workflow.
+Choose the reference that matches the request.
 
-1. Identify the requested MCP connection names, object API names, and workbook destination. For a mapping, preserve the requested source and target direction. Use the named connections for Salesforce calls and verify each connection's org identity when the tool exposes it. Ask for a missing connection or mapping direction only if the request and available connections leave it ambiguous.
-2. Inspect the selected MCP tools' argument schemas. Retrieve the live object description through each relevant connection. Use Salesforce reads only. If an MCP authorization or permissions failure prevents a required read, name the affected connection and the missing evidence. Keep OAuth credentials, tokens, and callback URLs out of the workbook and repository.
-3. For profiling, use SOQL aggregates for completeness, duplicates, and record volume. Keep record-level values out of the workbook. For mapping, use both live schemas, including relationships and picklists where available. State the evidence behind proposed mappings and mark unresolved decisions.
-4. Create the requested `.xlsx` workbook. Use the spreadsheet skill if available. Save to the requested path and verify that the saved workbook opens and contains the expected sheets, values, and formatting. Summarize the evidence and any unreadable fields or unverified metadata.
+- [Excel data profiling and semantic field mapping](references/workflows.md) covers aggregate SOQL, mapping evidence, and workbook layouts. Keep record-level values out of profiles and preserve the requested mapping direction.
+- [Word migration wave planning](references/wave-planning.md) covers scoped objects, live lookup metadata, dependency ordering, and cutover checks.
+
+1. Identify the named Salesforce MCP connections, scoped objects, and requested output path. Use the named connections and verify their org identity when exposed. Clarify material ambiguities that the request and available connections do not resolve.
+2. Inspect the selected tools' argument schemas and retrieve the relevant live object descriptions. Use Salesforce reads only. If authorization or permissions prevent a required read, name the affected connection and identify which evidence is missing. Keep credentials, OAuth tokens, and callback URLs out of artifacts and the repository.
+3. Use the spreadsheet or document skill when available. Save in the requested format and location, reopen the result, and verify the content and layout. Report decisions made from the evidence and any material gaps.

@@ -1,6 +1,6 @@
 # Slalom Data Migration AI Accelerator
 
-A Codex skill for Salesforce migration assessment with read-only Salesforce MCP access. It produces Excel profiles and field mappings, Word migration wave plans, or a Slalom-branded microsite for any of the three workflows.
+A Codex skill for Salesforce migration assessment with read-only Salesforce MCP access. The default deliverable is a Slalom-branded microsite for profiling, mapping, or wave planning. Excel and Word are available as optional outputs.
 
 ## Get started in Codex
 
@@ -11,7 +11,7 @@ git clone https://github.com/Vishwaxe/slalom-Data-Migration-AI-Accelerator.git
 cd slalom-Data-Migration-AI-Accelerator
 ```
 
-Make the Salesforce MCP connections for the assessment available in Codex. Start a chat in the project and paste one of the prompts below. Replace the angle-bracketed placeholders with your MCP connection names, scope, and absolute output path.
+Make the Salesforce MCP connections for the assessment available in Codex. Start a chat in the project and paste one of the prompts below. Replace the angle-bracketed placeholders with your MCP connection names, scope, and absolute paths for the Slalom brand pack and a new output directory.
 
 ## Workflow catalog
 
@@ -25,22 +25,13 @@ Each guide describes the deliverable structure. The [skill definition](.agents/s
 
 ## Slalom microsite output
 
-Ask for a microsite and provide an output directory for any workflow. Codex applies the same evidence and validation checks and preserves the template's section and column order. It generates an offline HTML report with Slalom styling and local assets. The renderer requires Python 3.9 or later and access to an authorized local Ascent Discovery Slalom brand pack. [Microsite guide](.agents/skills/salesforce-data-migration/Microsite/microsite.md)
-
-To use a prompt below for a microsite, replace the last output instruction with this format request.
-
-```text
-Generate the deliverable as a Slalom-branded microsite at <OUTPUT_DIRECTORY>.
-Use the corresponding migration template structure and the Ascent Discovery
-Slalom brand pack at <SLALOM_PACK_DIRECTORY>. Verify the report against the
-assessment and check it on desktop and mobile.
-```
+Each prompt generates an offline HTML report and preserves the corresponding migration template's section and column order. The renderer requires Python 3.9 or later and access to an authorized local Ascent Discovery Slalom brand pack. Open `index.html` in the generated directory and keep the asset folders with it. [Microsite guide](.agents/skills/salesforce-data-migration/Microsite/microsite.md)
 
 ## Copy-ready prompts
 
 ### Object data profiling
 
-Use an output path ending in `.xlsx`. Replace `<object>` with the Salesforce object API name and specify the fields and quality checks you need.
+Replace `<object>` with the Salesforce object API name and specify the fields and quality checks you need.
 
 ```text
 Use $salesforce-data-migration to profile <object> through the <MCP_SERVER>
@@ -48,32 +39,52 @@ Salesforce MCP connection. Report total records, populated and missing counts,
 and completeness percentages for <fields>. Include <quality_checks>. If a
 creation date is available, report creation counts by UTC calendar month for
 the last 12 months, including the current partial month. Use aggregate counts
-only. Save the results to <OUTPUT_PATH>.
+only.
+
+Generate a Slalom-branded microsite at <OUTPUT_DIRECTORY> using the profiling
+template structure and the Slalom brand pack at <SLALOM_PACK_DIRECTORY>.
+Verify the report against the assessment and check it on desktop and mobile.
 ```
 
 ### Object semantic mapping
 
-Use an output path ending in `.xlsx`. Replace `<object>` with the Salesforce object API name. If the objects differ, specify both the source and target object API names.
+Replace `<object>` with the Salesforce object API name. If the objects differ, specify both the source and target object API names.
 
 ```text
 Use $salesforce-data-migration to create a semantic field mapping for <object>
 from <SOURCE_MCP_SERVER> (source) to <TARGET_MCP_SERVER> (target). Describe the
 object through both Salesforce MCP connections. Inventory every visible field and
 propose mappings based on API name, type, and business meaning. Document
-transformations, validation, and fields requiring a migration decision. Save
-the workbook to <OUTPUT_PATH>. Use blue source columns on the left, grey
-transformation columns in the middle, and yellow target columns on the right.
+transformations, validation, and fields requiring a migration decision.
+
+Generate a Slalom-branded microsite at <OUTPUT_DIRECTORY> using the mapping
+template structure and the Slalom brand pack at <SLALOM_PACK_DIRECTORY>. Keep
+the source, transformation, and target columns in that order. Verify the report
+against the assessment and check it on desktop and mobile.
 ```
 
 ### Migration wave planning
 
-Attach screenshots or replace the scope placeholder with object names. Use an output path ending in `.docx` or `.doc` for legacy Word format.
+Attach screenshots or replace the scope placeholder with object names.
 
 ```text
 Use $salesforce-data-migration to create a migration wave plan for the Salesforce
 objects in <ATTACHED_SCREENSHOTS_OR_OBJECT_LIST>. Use <MCP_SERVER> to describe
 the scoped objects and verify their parent-child dependencies. Give each object
 a sequenced step, show which parents must exist first, flag dependencies outside
-scope, and identify relationships that need a later update. Save the plan as a
-Word document at <OUTPUT_PATH>.
+scope, and identify relationships that need a later update.
+
+Generate a Slalom-branded microsite at <OUTPUT_DIRECTORY> using the wave plan
+template structure and the Slalom brand pack at <SLALOM_PACK_DIRECTORY>.
+Verify the report against the assessment and check it on desktop and mobile.
 ```
+
+## Optional Excel and Word outputs
+
+To request a file, replace the final microsite paragraph in the relevant prompt with an instruction below. Replace `<OUTPUT_FILE>` with an absolute path without the extension.
+
+| Workflow | File output instruction |
+| --- | --- |
+| Profiling | Save the profile as an Excel workbook at `<OUTPUT_FILE>.xlsx` using the profiling template structure. |
+| Mapping | Save the mapping as an Excel workbook at `<OUTPUT_FILE>.xlsx` using the mapping template structure. Keep the blue source, grey transformation, and yellow target columns. |
+| Wave planning | Save the plan as a Word document at `<OUTPUT_FILE>.docx` using the wave plan template structure. For legacy Word format, request `<OUTPUT_FILE>.doc`. |

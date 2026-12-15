@@ -25,30 +25,27 @@ Each guide describes the deliverable structure. The [skill definition](.agents/s
 
 ## Copy-ready prompts
 
-### Contact data profiling
+### Object data profiling
 
-Use an output path ending in `.xlsx`. To profile another object, change the object, fields, and quality measures in the prompt.
+Use an output path ending in `.xlsx`. Replace `<object>` with the Salesforce object API name and specify the fields and quality checks you need.
 
 ```text
-Use $salesforce-data-migration to profile the Contact object through the
-<MCP_SERVER> Salesforce MCP connection. Report total Contacts, populated and
-missing counts and completeness percentages for FirstName, LastName, Email,
-Phone, MobilePhone, AccountId, MailingCountry, and LeadSource. Include the
-number of Contacts with no Email, Phone, or MobilePhone, and the number of
-populated Email values in excess of the distinct populated Email count. Show
-Contact creation counts by UTC calendar month for the last 12 months, including
-the current partial month. Use aggregate counts only. Save the results to
-<OUTPUT_PATH>.
+Use $salesforce-data-migration to profile <object> through the <MCP_SERVER>
+Salesforce MCP connection. Report total records, populated and missing counts,
+and completeness percentages for <fields>. Include <quality_checks>. If a
+creation date is available, report creation counts by UTC calendar month for
+the last 12 months, including the current partial month. Use aggregate counts
+only. Save the results to <OUTPUT_PATH>.
 ```
 
-### Account semantic mapping
+### Object semantic mapping
 
-Use an output path ending in `.xlsx`. To map different objects, specify the source and target object API names.
+Use an output path ending in `.xlsx`. Replace `<object>` with the Salesforce object API name. If the objects differ, specify both the source and target object API names.
 
 ```text
-Use $salesforce-data-migration to create a semantic Account field mapping from
-<SOURCE_MCP_SERVER> (source) to <TARGET_MCP_SERVER> (target). Describe Account
-through both Salesforce MCP connections. Inventory every visible field and
+Use $salesforce-data-migration to create a semantic field mapping for <object>
+from <SOURCE_MCP_SERVER> (source) to <TARGET_MCP_SERVER> (target). Describe the
+object through both Salesforce MCP connections. Inventory every visible field and
 propose mappings based on API name, type, and business meaning. Document
 transformations, validation, and fields requiring a migration decision. Save
 the workbook to <OUTPUT_PATH>. Use blue source columns on the left, grey

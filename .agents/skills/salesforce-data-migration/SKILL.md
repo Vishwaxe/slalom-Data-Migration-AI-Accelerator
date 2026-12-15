@@ -1,6 +1,6 @@
 ---
 name: salesforce-data-migration
-description: Use Salesforce MCP for read-only migration assessment. Profile object data or map source-to-target fields in Excel, or turn a Salesforce object list or screenshots into a Word migration wave plan based on parent-child dependencies.
+description: Use Salesforce MCP for read-only data profiling, source-to-target field mapping, and dependency-based migration wave planning. Deliver the assessment as Excel, Word, or a Slalom-branded HTML microsite.
 ---
 
 # Salesforce Data Migration
@@ -16,6 +16,8 @@ Read the guide for each workflow the user requests. Each guide defines the deliv
 | Profiling | Record counts, completeness, duplicates, or other aggregate data quality measures for an object. | [Profiling guide](Profiling/profiling.md) | [Salesforce data profile.xlsx](templates/Salesforce%20data%20profile.xlsx) |
 | Mapping | Source-to-target field matches, transformation rules, or picklist mappings. | [Mapping guide](Mapping/mapping.md) | [Salesforce mapping.xlsx](templates/Salesforce%20mapping.xlsx) |
 | Wave planning | A load sequence based on parent-child dependencies for objects supplied in a list or screenshots. | [Wave planning guide](Wave-Planning/wave-planning.md) | [Salesforce wave plan.docx](templates/Salesforce%20wave%20plan.docx) |
+
+For a microsite, also read the [Slalom microsite guide](Microsite/microsite.md). It uses the same assessment evidence and deliverable structure.
 
 ## Workflow
 
@@ -34,6 +36,10 @@ Read the guide for each workflow the user requests. Each guide defines the deliv
 
 Follow the structure in the selected guide. Use the spreadsheet or document skill when available. Record the org or connection, assessed scope, and evidence behind conclusions. Save the deliverable at the requested path in the requested format.
 
+For HTML output, prepare the verified results in the [microsite input format](Microsite/microsite.md) and run [the renderer](Microsite/render.py) with the authorized Slalom brand pack. Return the generated `index.html` and identify its output folder.
+
 ### Phase 4 — Verify and hand off
 
 Reopen the saved file and check its content and layout. For profiles, reconcile counts and any monthly totals. For mappings, reconcile field coverage and flag unresolved rules. For wave plans, reconcile the scoped object list and verify that each required parent precedes its child or is recorded as a prerequisite or hold. In the handoff, state what was verified and identify any remaining gaps.
+
+For a microsite, verify that the brand assets load locally and that the tables and any wave navigation remain usable at narrow viewport widths.

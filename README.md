@@ -1,6 +1,6 @@
 # Slalom Data Migration AI Accelerator
 
-A Codex skill for Salesforce migration assessment with read-only Salesforce MCP access. It produces Excel profiles and field mappings, and Word migration wave plans.
+A Codex skill for Salesforce migration assessment with read-only Salesforce MCP access. It produces Excel profiles and field mappings, Word migration wave plans, or a Slalom-branded microsite for any of the three workflows.
 
 ## Get started in Codex
 
@@ -22,6 +22,19 @@ Make the Salesforce MCP connections for the assessment available in Codex. Start
 | Wave planning | A parent-before-child load sequence based on an object list or screenshots | [Wave planning](.agents/skills/salesforce-data-migration/Wave-Planning/wave-planning.md) | [Word wave plan](.agents/skills/salesforce-data-migration/templates/Salesforce%20wave%20plan.docx) |
 
 Each guide describes the deliverable structure. The [skill definition](.agents/skills/salesforce-data-migration/SKILL.md) covers workflow selection and verification.
+
+## Slalom microsite output
+
+Ask for a microsite and provide an output directory for any workflow. Codex applies the same evidence and validation checks and preserves the template's section and column order. It generates an offline HTML report with Slalom styling and local assets. The renderer requires Python 3.9 or later and access to an authorized local Ascent Discovery Slalom brand pack. [Microsite guide](.agents/skills/salesforce-data-migration/Microsite/microsite.md)
+
+To use a prompt below for a microsite, replace the last output instruction with this format request.
+
+```text
+Generate the deliverable as a Slalom-branded microsite at <OUTPUT_DIRECTORY>.
+Use the corresponding migration template structure and the Ascent Discovery
+Slalom brand pack at <SLALOM_PACK_DIRECTORY>. Verify the report against the
+assessment and check it on desktop and mobile.
+```
 
 ## Copy-ready prompts
 

@@ -5,12 +5,35 @@ description: Use Salesforce MCP for read-only migration assessment. Profile obje
 
 # Salesforce Data Migration
 
-Choose the reference that matches the request.
+Use this skill to assess Salesforce data before migration. All Salesforce MCP access in this workflow is read-only.
 
-- [Excel data profiling](Profiling/profiling.md) covers aggregate SOQL and the profile workbook layout. Keep record-level values out of profiles.
-- [Excel semantic field mapping](Mapping/mapping.md) covers mapping evidence and the mapping workbook layout. Preserve the requested source-to-target direction.
-- [Word migration wave planning](Wave-Planning/wave-planning.md) covers scoped objects, live lookup metadata, dependency ordering, and cutover checks.
+## Workflow selection
 
-1. Identify the named Salesforce MCP connections, scoped objects, and requested output path. Use the named connections and verify their org identity when exposed. Clarify material ambiguities that the request and available connections do not resolve.
-2. Inspect the selected tools' argument schemas and retrieve the relevant live object descriptions. Use Salesforce reads only. If authorization or permissions prevent a required read, name the affected connection and identify which evidence is missing. Keep credentials, OAuth tokens, and callback URLs out of artifacts and the repository.
-3. Use the spreadsheet or document skill when available. Save in the requested format and location, reopen the result, and verify the content and layout. Report decisions made from the evidence and any material gaps.
+Read the guide for each workflow the user requests. Each guide owns the detailed steps for filling its template.
+
+| Workflow | Use when the user needs | Guide | Template |
+| --- | --- | --- | --- |
+| Profiling | Record counts, completeness, duplicates, or other aggregate data quality measures for an object. | [Profiling guide](Profiling/profiling.md) | [Salesforce data profile.xlsx](templates/Salesforce%20data%20profile.xlsx) |
+| Mapping | Source-to-target field matches, transformation rules, or picklist mappings. | [Mapping guide](Mapping/mapping.md) | [Salesforce mapping.xlsx](templates/Salesforce%20mapping.xlsx) |
+| Wave planning | A load sequence based on parent-child dependencies for objects supplied in a list or screenshots. | [Wave planning guide](Wave-Planning/wave-planning.md) | [Salesforce wave plan.docx](templates/Salesforce%20wave%20plan.docx) |
+
+## Workflow
+
+### Phase 1 — Confirm scope
+
+1. Identify the requested workflow, Salesforce MCP connection names, object API names or scope inputs, and output path and format.
+2. Preserve the requested source-to-target direction for mapping. For wave planning, identify the org being described and its role in the migration when known. Ask only when missing information materially affects the assessment.
+
+### Phase 2 — Gather Salesforce evidence
+
+1. Inspect the available MCP tools and verify the org identities against the named connections when exposed. Retrieve the live object descriptions needed for the chosen workflow.
+2. Use aggregate SOQL for profiling and keep record-level values out of the workbook. For mapping, compare the two described schemas. For wave planning, verify lookup targets and requiredness for the scoped objects.
+3. If a required read fails, identify the connection and the missing evidence. Mark affected counts, mappings, or dependencies as unavailable or provisional. Keep credentials, OAuth tokens, and callback URLs out of artifacts and the repository.
+
+### Phase 3 — Build the deliverable
+
+Copy the linked template and follow the selected guide. Use the spreadsheet or document skill when available. Record the org or connection, assessed scope, and evidence behind conclusions. Save the populated copy at the requested path in the requested format.
+
+### Phase 4 — Verify and hand off
+
+Reopen the saved file and check its content and layout. For profiles, reconcile counts and any monthly totals. For mappings, reconcile field coverage and flag unresolved rules. For wave plans, reconcile the scoped object list and verify that each required parent precedes its child or is recorded as a prerequisite or hold. In the handoff, state what was verified and identify any remaining gaps.

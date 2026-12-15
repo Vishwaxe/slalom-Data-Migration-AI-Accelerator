@@ -9,9 +9,9 @@ Use this skill to assess Salesforce data before migration. All Salesforce MCP ac
 
 ## Workflow selection
 
-Read the guide for each workflow the user requests. Each guide owns the detailed steps for filling its template.
+Read the guide for each workflow the user requests. Each guide defines the deliverable structure and workflow checks.
 
-| Workflow | Use when the user needs | Guide | Template |
+| Workflow | Use when the user needs | Guide | Optional template |
 | --- | --- | --- | --- |
 | Profiling | Record counts, completeness, duplicates, or other aggregate data quality measures for an object. | [Profiling guide](Profiling/profiling.md) | [Salesforce data profile.xlsx](templates/Salesforce%20data%20profile.xlsx) |
 | Mapping | Source-to-target field matches, transformation rules, or picklist mappings. | [Mapping guide](Mapping/mapping.md) | [Salesforce mapping.xlsx](templates/Salesforce%20mapping.xlsx) |
@@ -32,7 +32,7 @@ Read the guide for each workflow the user requests. Each guide owns the detailed
 
 ### Phase 3 — Build the deliverable
 
-Copy the linked template and follow the selected guide. Use the spreadsheet or document skill when available. Record the org or connection, assessed scope, and evidence behind conclusions. Save the populated copy at the requested path in the requested format.
+Follow the structure in the selected guide. Use the spreadsheet or document skill when available. Record the org or connection, assessed scope, and evidence behind conclusions. Save the deliverable at the requested path in the requested format.
 
 ### Phase 4 — Verify and hand off
 

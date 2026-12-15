@@ -13,6 +13,15 @@ Word document at <OUTPUT_PATH>.
 
 Attach screenshots or replace the scope placeholder with object names. Supply an absolute output path ending in `.docx` or, when legacy Word format is needed, `.doc`.
 
+## Word template
+
+Start each plan with a copy of [Salesforce wave plan.docx](../templates/Salesforce%20wave%20plan.docx). It follows the layout of `DataMigrationWavePlan-AI-Headless360-slalom811.doc`, with a wave summary, release gates, object load order, and a cutover dependencies table.
+
+- Replace the opening placeholders with the assessment date, unique object count, MCP connection, org role, and any gaps in schema coverage.
+- Add one summary row per wave with its object count and exit condition. Under **Object load order**, copy the wave subheading and table for each wave. Enter one row per scoped object, with the ordered step, object API name, lookup evidence, and load action.
+- Fill in the release gates, required out-of-scope parents, any deferred references or holds, and the evidence used to make those decisions. Remove unused template rows and placeholders before saving.
+- Save the populated copy to the requested path. If the requested deliverable ends in `.doc`, export it in legacy Word format and verify it reopens.
+
 ## Verify the scope and metadata
 
 - Treat attachments as scope evidence. Transcribe the selected, visible objects, deduplicate screenshot overlaps, and resolve display labels to API names using Salesforce describe. Verify ambiguous or clipped names and report any uncertain scope. Read only through the requested connection.
